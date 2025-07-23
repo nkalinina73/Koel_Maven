@@ -14,7 +14,7 @@ public class FunctionalTests extends BaseTest{
         homePage = new HomePage(driver);
     }
 
-    @Test
+    @Test(priority = 1)
     public void playSongFromAllSongsList(){
         loginPage.provideEmail("natalia.kalinina@testpro.io");
         loginPage.providePassword("nkKoel24$");
@@ -24,6 +24,20 @@ public class FunctionalTests extends BaseTest{
         homePage.clickTheThirdSong();
         // also should do the random song
 
+    }
+
+    @Test(priority = 2)
+    public void createDeletePlaylist(){
+
+        loginPage.provideEmail("natalia.kalinina@testpro.io");
+        loginPage.providePassword("nkKoel24$");
+        loginPage.clickSubmit();
+        homePage.clickPlusButton();
+        homePage.clickNewPlayList();
+        homePage.typeNewPlayListName("PL1");
+        /*homePage.clickOnPlaylist();
+        homePage.clickDeleteButton();
+        homePage.deletedPlaylistNotification();*/
     }
 
 }
