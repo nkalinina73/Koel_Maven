@@ -5,7 +5,8 @@
     <parameter name="browserName" value="chrome" />
     <test name="Koel App Tests">
         <classes>
-            <class name="tests.LoginTests" />
+
+            <class name="tests.FunctionalTests" />
         </classes>
     </test>
 </suite>

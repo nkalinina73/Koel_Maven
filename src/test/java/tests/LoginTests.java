@@ -13,13 +13,16 @@ public class LoginTests extends BaseTest{
     @BeforeMethod
     public void setUpPages() {
         loginPage = new LoginPage(driver);
+        homePage = new HomePage(driver);
     }
 
     @Test
     public void loginValidEmailPswd(){
         loginPage.provideEmail("natalia.kalinina@testpro.io");
-        loginPage.providePassword("nKoel24$");
+        loginPage.providePassword("nkKoel24$");
         loginPage.clickSubmit();
+        homePage.verifyAvatarImageIsDisplayed();
+
     }
 
 }
