@@ -5,6 +5,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.interactions.Actions;
 import org.testng.annotations.*;
 import pages.HomePage;
 import pages.LoginPage;
@@ -17,6 +18,7 @@ public class BaseTest {
     protected LoginPage loginPage;
     protected HomePage homePage;
     public String baseURL = "https://qa.koel.app";
+    protected Actions actions;
 
 
 //  this is what supplies with browsers info in the XML file
@@ -52,17 +54,22 @@ public class BaseTest {
 
     @BeforeMethod
     public void open(){
+        if (driver == null){
+            throw new RuntimeException("WebDriver is not initialized — @BeforeClass might not have run");
+        }
+
         driver.get(baseURL);
-        LoginPage loginPage = new LoginPage(driver);
-        HomePage homePage = new HomePage(driver);
+        actions = new Actions(driver);
+        loginPage = new LoginPage(driver);
+        homePage = new HomePage(driver);
+        System.out.println(">>> @BeforeMethod: driver = " + driver);
     }
 
     @AfterMethod
     public void tearDown(){
-     // driver.quit();
-    }
-
-
+//      if (driver != null){
+//          driver.quit();
+      }
 
 }
 

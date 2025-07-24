@@ -22,6 +22,8 @@ public class FunctionalTests extends BaseTest{
         homePage.verifyAvatarImageIsDisplayed();
         homePage.clickAllSongsLink();
         homePage.clickTheThirdSong();
+        homePage.doubleClickTheThirdSong();
+        homePage.validateSongIsPlaying();
         // also should do the random song
 
     }
@@ -29,9 +31,9 @@ public class FunctionalTests extends BaseTest{
     @Test(priority = 2)
     public void createDeletePlaylist(){
 
-        loginPage.provideEmail("natalia.kalinina@testpro.io");
-        loginPage.providePassword("nkKoel24$");
-        loginPage.clickSubmit();
+//        loginPage.provideEmail("natalia.kalinina@testpro.io");
+//        loginPage.providePassword("nkKoel24$");
+//        loginPage.clickSubmit();
         homePage.clickPlusButton();
         homePage.clickNewPlayList();
         homePage.typeNewPlayListName("PL1");
