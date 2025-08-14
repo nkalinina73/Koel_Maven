@@ -39,7 +39,6 @@ public class BaseTest {
                 options.addArguments("--remote-allow-origins=*");
                 // Add headless option for CI/CD environments (optional)
                 // options.addArguments("--headless");
-
                 driver = new ChromeDriver(options);
                 break;
             case "firefox":
