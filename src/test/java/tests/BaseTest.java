@@ -1,5 +1,5 @@
 package tests;
-
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -22,26 +22,32 @@ public class BaseTest {
 
 
 //  this is what supplies with browsers info in the XML file
-    @BeforeClass //  @Parameters({"browser"})
+    @BeforeClass
     @Parameters("browserName")
     public void setUp(@Optional("chrome") String browserName){
         // Setting up web drivers to different browsers
         switch (browserName){
             case "chrome":
 
-                // Create ChomeOptions
+                // Setup Chromedriver using WebDriverManager
+                WebDriverManager.chromedriver().setup();
+                // Create ChromeOptions
                 ChromeOptions options = new ChromeOptions();
                 // Disable notifications
                 options.addArguments("--disable-notifications");
                 // Allow remote origins (for compatibility with new Chrome versions)
                 options.addArguments("--remote-allow-origins=*");
+                // Add headless option for CI/CD environments (optional)
+                // options.addArguments("--headless");
 
-                driver = new ChromeDriver();
+                driver = new ChromeDriver(options);
                 break;
             case "firefox":
+                WebDriverManager.firefoxdriver().setup();
                 driver = new FirefoxDriver();
                 break;
             case "edge":
+                WebDriverManager.edgedriver().setup();
                 driver = new EdgeDriver();
                 break;
             default:
@@ -62,14 +68,16 @@ public class BaseTest {
         actions = new Actions(driver);
         loginPage = new LoginPage(driver);
         homePage = new HomePage(driver);
+        loginPage.performLogin();
         System.out.println(">>> @BeforeMethod: driver = " + driver);
     }
 
     @AfterMethod
-    public void tearDown(){
-//      if (driver != null){
-//          driver.quit();
-      }
-
+    public void tearDown() {
+        if (driver != null) {
+            //driver.quit();
+            driver.close();
+        }
+    }
 }
 

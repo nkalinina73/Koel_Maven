@@ -16,9 +16,7 @@ public class FunctionalTests extends BaseTest{
 
     @Test(priority = 1)
     public void playSongFromAllSongsList(){
-        loginPage.provideEmail("natalia.kalinina@testpro.io");
-        loginPage.providePassword("nkKoel24$");
-        loginPage.clickSubmit();
+      //  login(); // Using centralized Login method from BaseTest
         homePage.verifyAvatarImageIsDisplayed();
         homePage.clickAllSongsLink();
         homePage.clickTheThirdSong();
@@ -30,14 +28,14 @@ public class FunctionalTests extends BaseTest{
 
     @Test(priority = 2)
     public void createDeletePlaylist(){
-
-//        loginPage.provideEmail("natalia.kalinina@testpro.io");
-//        loginPage.providePassword("nkKoel24$");
-//        loginPage.clickSubmit();
         homePage.clickPlusButton();
         homePage.clickNewPlayList();
-        homePage.typeNewPlayListName("PL1");
-        /*homePage.clickOnPlaylist();
+        homePage.typeNewPlayListName("PL4");
+        homePage.pressEnterKeyAfterTyping();
+        homePage.verifyNewPlaylistName();
+        homePage.clickDeletePlaylistButton();
+        homePage.deletedPlaylistNotification();
+       /*
         homePage.clickDeleteButton();
         homePage.deletedPlaylistNotification();*/
     }
