@@ -3,7 +3,7 @@
 
 <suite name="Koel Test Suite" >
     <parameter name="browserName" value="chrome" />
-    <test name="Koel App Tests">
+    <test name="Koel App Tests" preserve-order="false">
         <classes>
 
             <class name="tests.FunctionalTests" />

@@ -16,7 +16,6 @@ public class FunctionalTests extends BaseTest{
 
     @Test(priority = 1)
     public void playSongFromAllSongsList(){
-      //  login(); // Using centralized Login method from BaseTest
         homePage.verifyAvatarImageIsDisplayed();
         homePage.clickAllSongsLink();
         homePage.clickTheThirdSong();
@@ -35,9 +34,7 @@ public class FunctionalTests extends BaseTest{
         homePage.verifyNewPlaylistName();
         homePage.clickDeletePlaylistButton();
         homePage.deletedPlaylistNotification();
-       /*
-        homePage.clickDeleteButton();
-        homePage.deletedPlaylistNotification();*/
+
     }
 
 }

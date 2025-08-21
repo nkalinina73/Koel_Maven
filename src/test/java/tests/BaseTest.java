@@ -63,19 +63,39 @@ public class BaseTest {
             throw new RuntimeException("WebDriver is not initialized — @BeforeClass might not have run");
         }
 
-        driver.get(baseURL);
         actions = new Actions(driver);
         loginPage = new LoginPage(driver);
         homePage = new HomePage(driver);
+        // Adding debugging messages that will help to see where code failed
+        System.out.println(">>> @BeforeMethod: Starting new test method");
+        System.out.println(">>> @BeforeMethod: Current URL before navigation: " + driver.getCurrentUrl());
+        driver.get(baseURL);
+        System.out.println(">>> @BeforeMethod: Navigated to: " + driver.getCurrentUrl());
+        System.out.println(">>> @BeforeMethod: Attempting login...");
         loginPage.performLogin();
+        System.out.println(">>> @BeforeMethod: Login completed. Current URL: " + driver.getCurrentUrl());
         System.out.println(">>> @BeforeMethod: driver = " + driver);
     }
 
     @AfterMethod
-    public void tearDown() {
+    public void tearDown(){
+        // Don't quit driver here - just clean up test data if needed
+        // Clear cookies, local storage, etc.
+        if (driver != null){
+            driver.manage().deleteAllCookies();
+        }
+        // Clear local storage and session storage to ensure clean state
+        try {
+            ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("window.localStorage.clear();");
+            ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("window.sessionStorage.clear();");
+        } catch (Exception e) {
+            System.out.println("Could not clear storage: " + e.getMessage());
+        }
+    }
+    @AfterClass
+    public void tearDownClass() {
         if (driver != null) {
-            //driver.quit();
-            driver.close();
+            driver.quit();
         }
     }
 }
