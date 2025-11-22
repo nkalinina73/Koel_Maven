@@ -13,5 +13,12 @@ public class BasePage {
         actions = new Actions(driver);
     }
 
+    public void performLogin(){
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.provideEmail("natalia.kalinina@testpro.io");
+        loginPage.providePassword("nkKoel24$");
+        loginPage.clickSubmit();
+    }
+
 
 }

@@ -1,13 +1,12 @@
 package tests;
-
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Parameters;
+import org.openqa.selenium.interactions.Actions;
+import org.testng.annotations.*;
 import pages.HomePage;
 import pages.LoginPage;
 import java.time.Duration;
@@ -19,20 +18,35 @@ public class BaseTest {
     protected LoginPage loginPage;
     protected HomePage homePage;
     public String baseURL = "https://qa.koel.app";
+    protected Actions actions;
+
 
 //  this is what supplies with browsers info in the XML file
-    @BeforeClass //  @Parameters({"browser"})
+    @BeforeClass
     @Parameters("browserName")
-    public void setUp(String browserName){
+    public void setUp(@Optional("chrome") String browserName){
         // Setting up web drivers to different browsers
         switch (browserName){
             case "chrome":
-                driver = new ChromeDriver();
+
+                // Setup Chromedriver using WebDriverManager
+                WebDriverManager.chromedriver().setup();
+                // Create ChromeOptions
+                ChromeOptions options = new ChromeOptions();
+                // Disable notifications
+                options.addArguments("--disable-notifications");
+                // Allow remote origins (for compatibility with new Chrome versions)
+                options.addArguments("--remote-allow-origins=*");
+                // Add headless option for CI/CD environments (optional)
+                // options.addArguments("--headless");
+                driver = new ChromeDriver(options);
                 break;
             case "firefox":
+                WebDriverManager.firefoxdriver().setup();
                 driver = new FirefoxDriver();
                 break;
             case "edge":
+                WebDriverManager.edgedriver().setup();
                 driver = new EdgeDriver();
                 break;
             default:
@@ -45,17 +59,24 @@ public class BaseTest {
 
     @BeforeMethod
     public void open(){
+        if (driver == null){
+            throw new RuntimeException("WebDriver is not initialized — @BeforeClass might not have run");
+        }
+
         driver.get(baseURL);
-        LoginPage loginPage = new LoginPage(driver);
-        HomePage homePage = new HomePage(driver);
+        actions = new Actions(driver);
+        loginPage = new LoginPage(driver);
+        homePage = new HomePage(driver);
+        loginPage.performLogin();
+        System.out.println(">>> @BeforeMethod: driver = " + driver);
     }
 
     @AfterMethod
-    public void tearDown(){
-        driver.quit();
+    public void tearDown() {
+        if (driver != null) {
+            //driver.quit();
+            driver.close();
+        }
     }
-
-
-
 }
 

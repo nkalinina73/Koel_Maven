@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
 
-<suite name="Koel Test Suite">
+<suite name="Koel Test Suite" >
     <parameter name="browserName" value="chrome" />
     <test name="Koel App Tests">
         <classes>
-            <class name="tests.LoginTests" />
+
+            <class name="tests.FunctionalTests" />
         </classes>
     </test>
 </suite>
